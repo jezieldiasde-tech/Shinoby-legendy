@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Shinobi Legends</title>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#ff6600">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <style>
+        :root { --orange: #ff6600; --blue: #0088ff; --red: #ff3333; --bg: #050505; --card: #151515; --gold: #ffd700; --purple: #a333ff; --gray: #888; --cyan: #00f2ff; --green: #00ff88; }
+        body, html { margin: 0; padding: 0; width: 100%; height: 100%; background: var(--bg); color: white; font-family: 'Segoe UI', sans-serif; overflow: hidden; }
+        .screen { position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: none; flex-direction: column; align-items: center; justify-content: center; background: var(--bg); padding: 15px; box-sizing: border-box; text-align: center; }
+        .active { display: flex; }
+        .header { color: var(--orange); text-shadow: 2px 2px #000; text-transform: uppercase; margin-bottom: 10px; font-size: 1.2rem; }
+        .btn { width: 100%; padding: 12px; border: none; border-radius: 8px; font-weight: bold; color: white; cursor: pointer; text-transform: uppercase; margin: 4px 0; font-size: 0.75rem; border-bottom: 3px solid rgba(0,0,0,0.3); transition: 0.1s; }
+        .btn:active { transform: translateY(2px); border-bottom-width: 1px; }
+        .b-orange { background: var(--orange); } .b-blue { background: var(--blue); } .b-red { background: var(--red); } .b-gray { background: #333; } .b-purple { background: var(--purple); } .b-cyan { background: var(--cyan); color: #000; }
+        .scroll-list { width: 100%; height: 350px; overflow-y: auto; background: var(--card); border-radius: 10px; padding: 10px; border: 1px solid #333; }
+        .item-card { background: #111; padding: 10px; margin-bottom: 8px; border-radius: 5px; border-left: 4px solid var(--orange); text-align: left; }
+        .bar-bg { background: #222; height: 10px; border-radius: 5px; width: 100%; margin: 3px 0; overflow: hidden; border: 1px solid #444; }
+        .bar-fill { height: 100%; width: 100%; transition: 0.2s; }
+        .hp { background: var(--red); } .ck { background: var(--blue); } .md { background: var(--gold); }
+        .mult-container { display: flex; gap: 5px; margin-bottom: 15px; width: 100%; }
+        .btn-mult { flex: 1; padding: 8px; font-size: 0.6rem; background: #222; border: 1px solid #444; color: white; border-radius: 5px; cursor: pointer; }
+        .btn-mult.selected { border-color: var(--orange); background: #331a00; color: var(--orange); }
+        .welcome-text { font-size: 1.5rem; color: white; line-height: 1.4; margin-bottom: 20px; }
+        .highlight { color: var(--orange); font-weight: bold; text-shadow: 0 0 10px var(--orange); }
+    </style>
+</head>
+<body>
+    <div id="screen-welcome" class="screen active">
+        <div class="welcome-text">BEM VINDO <span class="highlight">Lucas</span><br>a MELHOR experiência da sua vida</div>
+        <button class="btn b-orange" style="width: 80%" onclick="proximo('screen-login')">COMEÇAR JORNADA</button>
+    </div>
+    <div id="screen-login" class="screen">
+        <h1 class="header">REGISTRO SHINOBI</h1>
+        <input type="text" id="input-name" placeholder="Nome do Ninja" style="padding:15px; width:80%; border-radius:8px; border:none; margin-bottom:10px; background:#111; color:#fff; text-align:center; border: 1px solid #333;">
+        <button class="btn b-orange" style="width: 80%" onclick="p.nome = document.getElementById('input-name').value || 'Ninja'; proximo('screen-gacha-cla')">CONFIRMAR NOME</button>
+    </div>
+    <div id="screen-gacha-cla" class="screen">
+        <h2 class="header">SORTEANDO CLÃ...</h2>
+        <div id="cla-result" style="font-size: 2rem; color: var(--orange);">?</div>
+        <button class="btn b-purple" onclick="sortearCla()">GIRAR</button>
+        <button id="btn-start" class="btn b-orange" style="display:none;" onclick="alert('Jogo iniciado! Explore o menu.')">ENTRAR NA VILA</button>
+    </div>
+    <script>
+        let p = { nome: "", ryo: 100 };
+        function proximo(id) { document.querySelectorAll('.screen').forEach(s => s.classList.remove('active')); document.getElementById(id).classList.add('active'); }
+        function sortearCla() {
+            const clas = ["Uchiha", "Uzumaki", "Senju", "Hyuga"];
+            let i = 0;
+            let iv = setInterval(() => {
+                document.getElementById('cla-result').innerText = clas[Math.floor(Math.random()*clas.length)];
+                if(i++ > 10) { clearInterval(iv); document.getElementById('btn-start').style.display = 'block'; }
+            }, 100);
+        }
+    </script>
+</body>
+</html>
